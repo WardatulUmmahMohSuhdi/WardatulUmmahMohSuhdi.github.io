@@ -175,7 +175,7 @@
               <strong>Secure implementation</strong><p>Server-side ownership verification and object-level authorisation.</p>
               <strong>Testing results</strong><p>The vulnerable test processed an unauthorised RM10 transfer between dummy accounts. The secure endpoint returned HTTP 403 and the balances and transaction records remained unchanged.</p>
               <strong>Member responsible: Nur Syafikah Alawiyah</strong>
-              <div class="links"><span class="pending">Source code: link pending</span><a href="https://youtu.be/Gse7Ehb8swA" target="_blank" rel="noopener">Video demo ↗</a></div>
+              <div class="links"><a href="https://github.com/Syafrossa/FinCore-Entreprise-Secure-Programming/tree/main/flaw1-idor" target="_blank" rel="noopener">Source Code ↗</a><a href="https://youtu.be/Gse7Ehb8swA" target="_blank" rel="noopener">Video demo ↗</a></div>
               <strong style="margin-top:14px">Reflection</strong><p>This investigation taught us that authentication alone does not establish ownership of a financial resource. Server-side authorisation must be enforced for each sensitive transaction.</p>
             </div>
           </article>
@@ -188,7 +188,7 @@
               <strong>Secure implementation</strong><p>Session-bound CSRF tokens, trusted-origin checks, current password verification and token rotation.</p>
               <strong>Testing results</strong><p>The vulnerable API accepted a password update without a CSRF token. All nine secure verification checks passed, including rejection of invalid requests and successful legitimate updates.</p>
               <strong>Member responsible: Nur Syafikah Alawiyah</strong>
-              <div class="links"><span class="pending">Source code: link pending</span><a href="https://youtu.be/_yn6x7pm5vs" target="_blank" rel="noopener">Video Demo ↗</a></div>
+              <div class="links"><a href="https://github.com/Syafrossa/FinCore-Entreprise-Secure-Programming/tree/main/flaw-2-csrf" target="_blank" rel="noopener">Source Code ↗</a><a href="https://youtu.be/_yn6x7pm5vs" target="_blank" rel="noopener">Video Demo ↗</a></div>
               <strong style="margin-top:14px">Reflection</strong><p>We learned that a valid session does not necessarily mean a sensitive request was intentional. Combining CSRF protection with origin and password verification provides stronger protection.</p>
             </div>
           </article>
