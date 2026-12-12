@@ -201,7 +201,7 @@
               <strong>Secure implementation</strong><p>BCrypt with a work factor of 12 and Java SecureRandom.</p>
               <strong>Testing results</strong><p>Identical passwords produced identical MD5 hashes and identical seeds produced identical demo PINs. BCrypt generated distinct salted hashes and correctly verified passwords; SecureRandom replaced Random.</p>
               <strong>Member responsible: Nur Faqihah</strong>
-              <div class="links"><span class="pending">Source code: link pending</span><a href="https://drive.google.com/file/d/169QzrDPzKHQvHBticpioBsWjFZ_Qpw8Z/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Live test: local demonstration only</span></div>
+              <div class="links"><a href="https://github.com/a212466-nurfaqihah/FINCORE-SECURE-PROGRAMMING-MEMBER2/tree/main/flaw3-java" target="_blank" rel="noopener">Source Code ↗</a><a href="https://drive.google.com/file/d/169QzrDPzKHQvHBticpioBsWjFZ_Qpw8Z/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Live test: local demonstration only</span></div>
               <strong style="margin-top:14px">Reflection</strong><p>We learned why ordinary hashing and general-purpose randomness are unsuitable for credentials. Salted password hashing and cryptographically secure randomness provide more appropriate protection.</p>
             </div>
           </article>
@@ -214,7 +214,7 @@
               <strong>Secure implementation</strong><p>Java PreparedStatement with parameterised queries.</p>
               <strong>Testing results</strong><p>Both controlled injection tests bypassed the vulnerable login. The secure implementation rejected both while preserving valid login behaviour.</p>
               <strong>Member responsible: Sarah Hanna</strong>
-              <div class="links"><span class="pending">Source code: link pending</span><a href="https://drive.google.com/file/d/1nCfH-QPYIASg2yJ5nVFi7imsm3fpaP-7/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Live test: local demonstration only</span></div>
+              <div class="links"><a href="https://github.com/sarahannaa/Flaw-4-SQL-Injection" target="_blank" rel="noopener">Source Code ↗</a><a href="https://drive.google.com/file/d/1nCfH-QPYIASg2yJ5nVFi7imsm3fpaP-7/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Live test: local demonstration only</span></div>
               <strong style="margin-top:14px">Reflection</strong><p>We learned that separating SQL commands from user input is essential to database security. Prepared statements protect query logic without relying solely on input filtering.</p>
             </div>
           </article>
@@ -227,7 +227,7 @@
               <strong>Secure implementation</strong><p>RS256 signature verification, token claim validation and strict CORS origin allowlisting.</p>
               <strong>Testing results</strong><p>Valid JWTs returned HTTP 200; the secure gateway rejected missing, malformed and invalid-signature tokens with HTTP 401. CORS permission was granted only to trusted origins in the secure tests. The vulnerable tests did not independently establish privilege escalation or credentialed data theft.</p>
               <strong>Member responsible: Wardatul Ummah</strong>
-              <div class="links"><span class="pending">Source code: link pending</span><a href="https://drive.google.com/file/d/12UlzEzGUsPPVCuWr2zaHJCQkHsUJeK1c/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Live test: local demonstration only</span></div>
+              <div class="links"><a href="https://github.com/WardatulUmmahMohSuhdi/Flaw-5-Broken-JWT-Permissive-CORS" target="_blank" rel="noopener">Source Code ↗</a><a href="https://drive.google.com/file/d/12UlzEzGUsPPVCuWr2zaHJCQkHsUJeK1c/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Live test: local demonstration only</span></div>
               <strong style="margin-top:14px">Reflection</strong><p>We learned that decoding a JWT is not equivalent to verifying its authenticity. Strict token verification and carefully restricted cross-origin sharing are essential to establishing API trust boundaries.</p>
             </div>
           </article>
@@ -240,12 +240,12 @@
               <strong>Secure implementation</strong><p>Atomic PostgreSQL transactions, row-level locking and a non-negative balance constraint.</p>
               <strong>Testing results</strong><p>The vulnerable test approved 14 of 20 requests and ended at −RM200; the secure test approved 5 of 20 and ended at RM0. Initial balances differed (RM80 and RM100 respectively).</p>
               <strong>Member responsible: Nur Faqihah</strong>
-              <div class="links"><span class="pending">Source code: link pending</span><a href="https://drive.google.com/file/d/1hbITAQnwWWRfd5Vjs-SUxMTRGn0OEYVe/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Video link requires confirmation (same as Flaw 5).</span><span class="pending">Live test: local demonstration only</span></div>
+              <div class="links"><a href="https://github.com/a212466-nurfaqihah/FINCORE-SECURE-PROGRAMMING-MEMBER2/tree/main/flaw6-node" target="_blank" rel="noopener">Source Code ↗</a><a href="https://drive.google.com/file/d/1hbITAQnwWWRfd5Vjs-SUxMTRGn0OEYVe/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Video link requires confirmation (same as Flaw 5).</span><span class="pending">Live test: local demonstration only</span></div>
               <strong style="margin-top:14px">Reflection</strong><p>We learned that balance validation must remain reliable under concurrent requests. Database transactions and row-level locking help preserve financial integrity and prevent overspending.</p>
             </div>
           </article>
         </div>
-        <div class="notice"><strong>Demonstration scope:</strong> All testing was performed locally using dummy data. Video links are currently provided through Google Drive; source-code links and the remaining video are pending.</div>
+        <div class="notice"><strong>Demonstration scope:</strong> All testing was performed locally using dummy data.</div>
       </div>
     </section>
 
