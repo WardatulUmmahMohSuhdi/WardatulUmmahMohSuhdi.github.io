@@ -102,6 +102,8 @@
       section { padding: 46px 0; }
       .section-head { align-items: flex-start; flex-direction: column; }
     }
+      .pending { color: var(--muted); font-size: .82rem; }
+    .links { margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -122,8 +124,8 @@
         <h1><span class="gradient">FinCore Enterprise</span><br>P2P Payment Gateway &amp; Banking API</h1>
         <p class="lead">A security analysis project examining six technical vulnerabilities in a digital wallet and banking API environment. The project explores how weaknesses can be identified, safely demonstrated, and mitigated through secure programming practices.</p>
         <div class="hero-actions">
-          <!-- Replace the placeholder below with your group's main GitHub repository URL. -->
-          <a class="btn btn-primary" href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-PROJECT-REPOSITORY" target="_blank" rel="noopener">View Project on GitHub ↗</a>
+          
+          <a class="btn btn-primary" href="https://github.com/WardatulUmmahMohSuhdi/WardatulUmmahMohSuhdi.github.io" target="_blank" rel="noopener">View e-Portfolio Repository ↗</a>
           <a class="btn btn-muted" href="#vulnerabilities">Explore the six flaws ↓</a>
         </div>
         <div class="hero-panel">
@@ -162,106 +164,88 @@
     <section id="vulnerabilities">
       <div class="container">
         <div class="section-head">
-          <div><div class="eyebrow">02 · Security investigation</div><h2>Six vulnerabilities</h2><p class="section-intro">Each case card should link to the relevant source code, live test (if available), and an unlisted YouTube demonstration video.</p></div>
+          <div><div class="eyebrow">02 · Security investigation</div><h2>Six vulnerabilities</h2><p class="section-intro">The following cases summarise our controlled security investigations, mitigation techniques, testing outcomes and learning reflections.</p></div>
         </div>
         <div class="grid">
           <article class="card">
             <div class="card-top"><span class="number">FLAW 01</span><span class="tag">Access Control</span></div>
             <h3>Parameter Tampering / IDOR</h3>
-            <p>The transfer endpoint trusts a client-supplied <code>sender_acc</code> value without properly verifying that the authenticated user owns the sending account.</p>
+            <p>The vulnerable transfer endpoint failed to verify that the authenticated user owned the sender account.</p>
             <div class="detail">
-              <strong>What to demonstrate</strong><p>Show, using mock accounts, how changing an account identifier can attempt to access another user's account. Explain server-side ownership checks as the mitigation.</p>
-              <strong>Member responsible: Member 1</strong>
-              <div class="links">
-                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-1-idor" target="_blank" rel="noopener">Source code ↗</a>
-                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_1" target="_blank" rel="noopener">Video demo ↗</a>
-                <a href="YOUR_LIVE_TEST_URL_1" target="_blank" rel="noopener">Live test ↗</a>
-              </div>
-              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+              <strong>Secure implementation</strong><p>Server-side ownership verification and object-level authorisation.</p>
+              <strong>Testing results</strong><p>The vulnerable test processed an unauthorised RM10 transfer between dummy accounts. The secure endpoint returned HTTP 403 and the balances and transaction records remained unchanged.</p>
+              <strong>Member responsible: Nur Syafikah Alawiyah</strong>
+              <div class="links"><span class="pending">Source code: link pending</span><a href="https://drive.google.com/file/d/18DbG4PLKG2TiyFMNGQ2XgM2ihv3jbbsW/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Live test: local demonstration only</span></div>
+              <strong style="margin-top:14px">Reflection</strong><p>This investigation taught us that authentication alone does not establish ownership of a financial resource. Server-side authorisation must be enforced for each sensitive transaction.</p>
             </div>
           </article>
 
           <article class="card">
             <div class="card-top"><span class="number">FLAW 02</span><span class="tag">Session Security</span></div>
             <h3>Cross-Site Request Forgery (CSRF)</h3>
-            <p>The password-update endpoint relies on persistent session cookies without an effective anti-CSRF token or sufficient request-origin protection.</p>
+            <p>The password-update endpoint lacked CSRF token validation, origin verification and current password verification.</p>
             <div class="detail">
-              <strong>What to demonstrate</strong><p>In a controlled local setup, explain how a browser with an authenticated session could be induced to submit an unintended request. Show anti-CSRF tokens and suitable cookie controls as mitigations.</p>
-              <strong>Member responsible: Member 1</strong>
-              <div class="links">
-                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-2-csrf" target="_blank" rel="noopener">Source code ↗</a>
-                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_2" target="_blank" rel="noopener">Video demo ↗</a>
-                <a href="YOUR_LIVE_TEST_URL_2" target="_blank" rel="noopener">Live test ↗</a>
-              </div>
-              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+              <strong>Secure implementation</strong><p>Session-bound CSRF tokens, trusted-origin checks, current password verification and token rotation.</p>
+              <strong>Testing results</strong><p>The vulnerable API accepted a password update without a CSRF token. All nine secure verification checks passed, including rejection of invalid requests and successful legitimate updates.</p>
+              <strong>Member responsible: Nur Syafikah Alawiyah</strong>
+              <div class="links"><span class="pending">Source code: link pending</span><span class="pending">Video demo: pending</span><span class="pending">Live test: local demonstration only</span></div>
+              <strong style="margin-top:14px">Reflection</strong><p>We learned that a valid session does not necessarily mean a sensitive request was intentional. Combining CSRF protection with origin and password verification provides stronger protection.</p>
             </div>
           </article>
 
           <article class="card">
             <div class="card-top"><span class="number">FLAW 03</span><span class="tag">Cryptography</span></div>
             <h3>Insecure Password Storage &amp; PRNG</h3>
-            <p>Passwords are stored as unsalted MD5 hashes, while transaction PINs are generated using Java's statistical <code>Random</code> generator.</p>
+            <p>Unsalted MD5 password hashes and Java Random were used for security-sensitive credentials.</p>
             <div class="detail">
-              <strong>What to demonstrate</strong><p>Use sample credentials to explain why unsalted MD5 is unsuitable for password storage and why predictable random generation is unsafe for security-sensitive PINs. Recommend a password-hashing function such as Argon2id or bcrypt and a cryptographically secure random generator.</p>
-              <strong>Member responsible: Member 2</strong>
-              <div class="links">
-                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-3-password-prng" target="_blank" rel="noopener">Source code ↗</a>
-                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_3" target="_blank" rel="noopener">Video demo ↗</a>
-                <a href="YOUR_LIVE_TEST_URL_3" target="_blank" rel="noopener">Live test ↗</a>
-              </div>
-              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+              <strong>Secure implementation</strong><p>BCrypt with a work factor of 12 and Java SecureRandom.</p>
+              <strong>Testing results</strong><p>Identical passwords produced identical MD5 hashes and identical seeds produced identical demo PINs. BCrypt generated distinct salted hashes and correctly verified passwords; SecureRandom replaced Random.</p>
+              <strong>Member responsible: Nur Faqihah</strong>
+              <div class="links"><span class="pending">Source code: link pending</span><a href="https://drive.google.com/file/d/169QzrDPzKHQvHBticpioBsWjFZ_Qpw8Z/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Live test: local demonstration only</span></div>
+              <strong style="margin-top:14px">Reflection</strong><p>We learned why ordinary hashing and general-purpose randomness are unsuitable for credentials. Salted password hashing and cryptographically secure randomness provide more appropriate protection.</p>
             </div>
           </article>
 
           <article class="card">
             <div class="card-top"><span class="number">FLAW 04</span><span class="tag">Database Security</span></div>
             <h3>Dynamic SQL Injection</h3>
-            <p>The ledger search endpoint dynamically concatenates user-controlled search input into SQL queries rather than using parameterised statements.</p>
+            <p>The local Java/H2 authentication demonstration concatenated user input directly into SQL queries.</p>
             <div class="detail">
-              <strong>What to demonstrate</strong><p>Use a local test database with dummy records to show how unsafe query construction can alter query behaviour. Then demonstrate prepared statements as the mitigation.</p>
-              <strong>Member responsible: Member 3</strong>
-              <div class="links">
-                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-4-sqli" target="_blank" rel="noopener">Source code ↗</a>
-                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_4" target="_blank" rel="noopener">Video demo ↗</a>
-                <a href="YOUR_LIVE_TEST_URL_4" target="_blank" rel="noopener">Live test ↗</a>
-              </div>
-              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+              <strong>Secure implementation</strong><p>Java PreparedStatement with parameterised queries.</p>
+              <strong>Testing results</strong><p>Both controlled injection tests bypassed the vulnerable login. The secure implementation rejected both while preserving valid login behaviour.</p>
+              <strong>Member responsible: Sarah Hanna</strong>
+              <div class="links"><span class="pending">Source code: link pending</span><a href="https://drive.google.com/file/d/1nCfH-QPYIASg2yJ5nVFi7imsm3fpaP-7/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Live test: local demonstration only</span></div>
+              <strong style="margin-top:14px">Reflection</strong><p>We learned that separating SQL commands from user input is essential to database security. Prepared statements protect query logic without relying solely on input filtering.</p>
             </div>
           </article>
 
           <article class="card">
             <div class="card-top"><span class="number">FLAW 05</span><span class="tag">API Security</span></div>
             <h3>Broken JWT &amp; Permissive CORS</h3>
-            <p>The API gateway accepts JWTs signed with the <code>none</code> algorithm and reflects permissive Access-Control-Allow-Origin values.</p>
+            <p>The vulnerable API decoded JWT claims without signature verification and returned wildcard CORS headers with credentials enabled.</p>
             <div class="detail">
-              <strong>What to demonstrate</strong><p>In a local test environment, show why accepting unsigned tokens is unsafe and how overly permissive origin handling can expose browser-based API interactions. Recommend strict JWT algorithm/signature validation and an explicit CORS allowlist.</p>
-              <strong>Member responsible: Member 4</strong>
-              <div class="links">
-                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-5-jwt-cors" target="_blank" rel="noopener">Source code ↗</a>
-                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_5" target="_blank" rel="noopener">Video demo ↗</a>
-                <a href="YOUR_LIVE_TEST_URL_5" target="_blank" rel="noopener">Live test ↗</a>
-              </div>
-              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+              <strong>Secure implementation</strong><p>RS256 signature verification, token claim validation and strict CORS origin allowlisting.</p>
+              <strong>Testing results</strong><p>Valid JWTs returned HTTP 200; the secure gateway rejected missing, malformed and invalid-signature tokens with HTTP 401. CORS permission was granted only to trusted origins in the secure tests. The vulnerable tests did not independently establish privilege escalation or credentialed data theft.</p>
+              <strong>Member responsible: Wardatul Ummah</strong>
+              <div class="links"><span class="pending">Source code: link pending</span><a href="https://drive.google.com/file/d/12UlzEzGUsPPVCuWr2zaHJCQkHsUJeK1c/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Live test: local demonstration only</span></div>
+              <strong style="margin-top:14px">Reflection</strong><p>We learned that decoding a JWT is not equivalent to verifying its authenticity. Strict token verification and carefully restricted cross-origin sharing are essential to establishing API trust boundaries.</p>
             </div>
           </article>
 
           <article class="card">
             <div class="card-top"><span class="number">FLAW 06</span><span class="tag">Transaction Integrity</span></div>
             <h3>Race Condition</h3>
-            <p>The account balance is checked in a way that may allow concurrent transfer requests to pass before the balance is safely updated.</p>
+            <p>Concurrent transfers could pass balance checks using outdated information without transaction locking.</p>
             <div class="detail">
-              <strong>What to demonstrate</strong><p>Use a local mock ledger to demonstrate concurrent requests and explain the risk of inconsistent balance updates or double-spending. Recommend atomic database transactions, suitable locking and integrity constraints.</p>
-              <strong>Member responsible: Member 2</strong>
-              <div class="links">
-                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-6-race-condition" target="_blank" rel="noopener">Source code ↗</a>
-                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_6" target="_blank" rel="noopener">Video demo ↗</a>
-                <a href="YOUR_LIVE_TEST_URL_6" target="_blank" rel="noopener">Live test ↗</a>
-              </div>
-              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+              <strong>Secure implementation</strong><p>Atomic PostgreSQL transactions, row-level locking and a non-negative balance constraint.</p>
+              <strong>Testing results</strong><p>The vulnerable test approved 14 of 20 requests and ended at −RM200; the secure test approved 5 of 20 and ended at RM0. Initial balances differed (RM80 and RM100 respectively).</p>
+              <strong>Member responsible: Nur Faqihah</strong>
+              <div class="links"><span class="pending">Source code: link pending</span><a href="https://drive.google.com/file/d/12UlzEzGUsPPVCuWr2zaHJCQkHsUJeK1c/view?usp=drivesdk" target="_blank" rel="noopener">Video demo (Google Drive) ↗</a><span class="pending">Video link requires confirmation (same as Flaw 5).</span><span class="pending">Live test: local demonstration only</span></div>
+              <strong style="margin-top:14px">Reflection</strong><p>We learned that balance validation must remain reliable under concurrent requests. Database transactions and row-level locking help preserve financial integrity and prevent overspending.</p>
             </div>
           </article>
         </div>
-        <div class="notice"><strong>Before publishing:</strong> Replace every placeholder URL. Do not publish links containing YOUR-GITHUB-USERNAME, REPLACE_VIDEO_ID, or YOUR_LIVE_TEST_URL. If a live test is not hosted, remove that link or label it “Local demonstration only”. Keep demonstrations within your authorised test environment.</div>
+        <div class="notice"><strong>Demonstration scope:</strong> All testing was performed locally using dummy data. Video links are currently provided through Google Drive; source-code links and the remaining video are pending.</div>
       </div>
     </section>
 
@@ -286,7 +270,7 @@
         <div class="role">Member 1 · 25% Contribution</div>
         <h3>NUR SYAFIKAH ALAWIYAH BINTI MOHD ALWI</h3>
         <p>Matric No: A211797</p>
-        <p>Access Control & Session Security Analyst</p>
+        <p>Access Control &amp; Session Security Analyst</p>
 
         <ul>
           <li>Flaw 1: Parameter Tampering / Insecure Direct Object Reference (IDOR).</li>
@@ -300,10 +284,10 @@
         <div class="role">Member 2 · 25% Contribution</div>
         <h3>NUR FAQIHAH BINTI MUHAMAD FAISAL</h3>
         <p>Matric No: A212466</p>
-        <p>Credential Security & Transaction Integrity Analyst</p>
+        <p>Credential Security &amp; Transaction Integrity Analyst</p>
 
         <ul>
-          <li>Flaw 3: Insecure Password Storage & Pseudorandom Number Generator (PRNG).</li>
+          <li>Flaw 3: Insecure Password Storage &amp; Pseudorandom Number Generator (PRNG).</li>
           <li>Flaw 6: Balance Race Condition.</li>
           <li>Report finalisation, formatting and proofreading.</li>
         </ul>
@@ -328,11 +312,11 @@
         <div class="role">Member 4 · 25% Contribution</div>
         <h3>WARDATUL UMMAH BINTI MOH SUHDI</h3>
         <p>Matric No: A212113</p>
-        <p>API Security Analyst</p>
+        <p>API Security &amp; Project Planning Analyst</p>
 
         <ul>
-          <li>Flaw 5: Broken JWT & Permissive CORS.</li>
-          <li>Preparation of the project timeline and standardisation of references.</li>
+          <li>Flaw 5: Broken JWT &amp; Permissive CORS.</li>
+          <li>Preparation of the appendix and project timeline, and compilation and standardisation of references.</li>
           <li>Report finalisation, formatting and proofreading.</li>
         </ul>
       </article>
@@ -340,8 +324,8 @@
     </div>
 
     <p class="reflection">
-      Programme: TTTN3133 Secure Programming <br>
-      Instructor: Ts Dr Nur Hanis Sabrina <br>
+      Course: TTTN3133 Secure Programming <br>
+      Instructor: Ts. Dr. Nur Hanis Sabrina binti Suhaimi <br>
       Group: 7
     </p>
 
@@ -352,20 +336,20 @@
       <div class="container">
         <div class="section-head"><div><div class="eyebrow">04 · Learning journey</div><h2>Project reflection</h2></div></div>
         <div class="info-panel">
-          <p class="reflection">Throughout the FinCore Enterprise project, our team developed a deeper understanding of common security vulnerabilities and their potential impact on financial applications. By investigating and testing these vulnerabilities in a controlled environment, we gained practical experience in identifying security weaknesses and implementing appropriate countermeasures. This project also strengthened our understanding of secure coding practices and the importance of integrating security throughout the software development process. Through effective teamwork and knowledge sharing, we improved our technical, analytical and problem-solving skills</p>
-          <p class="reflection"><strong>Individual reflections:</strong> Add a short 2–3 sentence reflection for each of the six vulnerability cards above, describing what was learned from that investigation.</p>
+          <p class="reflection">Throughout the FinCore Enterprise project, our team developed a deeper understanding of common security vulnerabilities and their potential impact on financial applications. By investigating and testing these vulnerabilities in a controlled environment, we gained practical experience in identifying security weaknesses and implementing appropriate countermeasures. This project also strengthened our understanding of secure coding practices and the importance of integrating security throughout the software development process. Through effective teamwork and knowledge sharing, we improved our technical, analytical and problem-solving skills.</p>
+          <p class="reflection">Individual learning reflections are included in each of the six vulnerability cards above.</p>
         </div>
       </div>
     </section>
 
     <section id="resources">
       <div class="container">
-        <div class="section-head"><div><div class="eyebrow">05 · Resources</div><h2>Technical resources &amp; acknowledgements</h2><p class="section-intro">List only the tools, libraries, APIs and references actually used by your group.</p></div></div>
+        <div class="section-head"><div><div class="eyebrow">05 · Resources</div><h2>Technical resources &amp; acknowledgements</h2><p class="section-intro">Tools and references documented in our project report.</p></div></div>
         <div class="resource-list">
-          <div class="resource"><strong>Source code repository</strong><span><a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-PROJECT-REPOSITORY" target="_blank" rel="noopener">Add your group's GitHub repository URL</a></span></div>
-          <div class="resource"><strong>Technology stack</strong><span>Node.js · PostgreSQL · [Add actual frameworks and libraries]</span></div>
-          <div class="resource"><strong>Security references</strong><span>[Add OWASP, official documentation and other sources consulted]</span></div>
-          <div class="resource"><strong>AI usage acknowledgement</strong><span>[State whether and how ChatGPT, Copilot, Gemini or other AI tools assisted your work. Verify and test all generated material yourselves.]</span></div>
+          <div class="resource"><strong>e-Portfolio repository</strong><span><a href="https://github.com/WardatulUmmahMohSuhdi/WardatulUmmahMohSuhdi.github.io" target="_blank" rel="noopener">View e-Portfolio repository ↗</a></span></div>
+          <div class="resource"><strong>Technology stack</strong><span>Node.js · Express.js · PostgreSQL · Java · H2 Database · BCrypt · jsonwebtoken · SonarQube · Visual Studio Code · PowerShell · pgAdmin</span></div>
+          <div class="resource"><strong>Security references</strong><span><a href="https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html">OWASP IDOR Prevention</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP SQL Injection Prevention</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS">MDN CORS</a> · <a href="https://cwe.mitre.org/data/definitions/639.html">MITRE CWE-639</a> · <a href="https://www.h2database.com/html/main.html">H2 documentation</a> · <a href="https://doi.org/10.1109/icpc2t68221.2026.11646386">Fayaz et al. (2026)</a></span></div>
+          <div class="resource"><strong>AI usage acknowledgement</strong><span>AI assistance was used to organise and refine the e-Portfolio content. The security demonstrations and verification results are documented in the group report.</span></div>
         </div>
       </div>
     </section>
