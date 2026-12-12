@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FinCore Enterprise Secure Programming Case Study 2 — analysis and demonstrations of six security vulnerabilities.">
+  <title>FinCore Enterprise | Secure Programming Project</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --surface: #101d30;
+      --surface-2: #15253b;
+      --text: #edf4ff;
+      --muted: #a9b8cc;
+      --blue: #63a5ff;
+      --cyan: #62e0d0;
+      --line: rgba(181, 205, 236, .16);
+      --shadow: 0 18px 50px rgba(0,0,0,.22);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text); background:
+        radial-gradient(circle at 85% 5%, rgba(56,130,220,.18), transparent 28rem),
+        radial-gradient(circle at 5% 30%, rgba(37,190,175,.09), transparent 24rem), var(--bg);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: rgba(8,17,31,.86); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+      color: #061322; font-weight: 900; background: linear-gradient(135deg,var(--blue),var(--cyan));
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: .91rem; font-weight: 650; }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 88px 0 68px; }
+    .eyebrow { color: var(--cyan); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; }
+    h1 { max-width: 850px; font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -.055em; margin: 18px 0; }
+    .gradient { background: linear-gradient(100deg,#fff 10%,#8fc4ff 55%,#71e4d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); max-width: 760px; font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 17px; border-radius: 11px; text-decoration: none; font-weight: 750; font-size: .92rem; border: 1px solid var(--line); transition: .2s; }
+    .btn-primary { color: #061322; background: linear-gradient(110deg,var(--blue),var(--cyan)); border: 0; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-muted { color: var(--text); background: rgba(255,255,255,.04); }
+    .hero-panel { margin-top: 46px; display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .stat, .card, .member, .info-panel { background: linear-gradient(145deg,rgba(21,37,59,.94),rgba(13,26,44,.94)); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .stat { padding: 19px 21px; }
+    .stat strong { display: block; font-size: 1.7rem; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: .88rem; }
+    section { padding: 62px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+    h2 { font-size: clamp(1.8rem,4vw,2.6rem); letter-spacing: -.045em; line-height: 1.15; margin: 8px 0; }
+    .section-intro { color: var(--muted); max-width: 650px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; }
+    .card { padding: 23px; display: flex; flex-direction: column; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .number { color: var(--cyan); font-weight: 850; font-size: .8rem; letter-spacing: .12em; }
+    .tag { color: #a9d1ff; border: 1px solid rgba(99,165,255,.28); background: rgba(99,165,255,.09); padding: 4px 9px; border-radius: 999px; font-size: .73rem; font-weight: 750; }
+    h3 { font-size: 1.22rem; line-height: 1.3; margin: 13px 0 8px; letter-spacing: -.02em; }
+    .card p { color: var(--muted); margin: 0 0 15px; font-size: .94rem; }
+    .detail { border-top: 1px solid var(--line); padding-top: 13px; margin-top: auto; }
+    .detail strong { display: block; color: #dceaff; font-size: .82rem; margin-bottom: 5px; }
+    .detail p { font-size: .86rem; margin-bottom: 12px; }
+    .links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 8px; }
+    .links a { font-size: .82rem; font-weight: 750; color: var(--cyan); text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    .placeholder { color: #f6cb7a !important; }
+    .notice { border: 1px solid rgba(246,203,122,.28); background: rgba(246,203,122,.07); color: #f5dcae; padding: 13px 16px; border-radius: 12px; font-size: .88rem; margin-top: 20px; }
+    .two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .info-panel { padding: 25px; }
+    .info-panel p { color: var(--muted); }
+    .members { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+    .member { padding: 17px; box-shadow: none; }
+    .member .role { color: var(--cyan); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
+    .member h3 { margin: 6px 0 2px; }
+    .member p { color: var(--muted); margin: 0; font-size: .88rem; }
+    .reflection { color: var(--muted); font-size: .95rem; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .skill-list span { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.035); color: #d5e5fa; font-size: .84rem; }
+    .resource-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .resource { padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.025); }
+    .resource strong { display: block; }
+    .resource span { color: var(--muted); font-size: .86rem; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 38px; color: var(--muted); font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 13px 0; gap: 10px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .82rem; }
+      .hero { padding: 62px 0 45px; }
+      .hero-panel, .grid, .two-col, .members, .resource-list { grid-template-columns: 1fr; }
+      section { padding: 46px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="brand-mark">F</span><span>FinCore <span style="color:var(--muted);font-weight:600">Security Project</span></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#overview">Overview</a><a href="#vulnerabilities">Vulnerabilities</a>
+        <a href="#team">Team</a><a href="#reflection">Reflection</a><a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">TTTN3133 · Secure Programming · Case Study 2</div>
+        <h1><span class="gradient">FinCore Enterprise</span><br>P2P Payment Gateway &amp; Banking API</h1>
+        <p class="lead">A security analysis project examining six technical vulnerabilities in a digital wallet and banking API environment. The project explores how weaknesses can be identified, safely demonstrated, and mitigated through secure programming practices.</p>
+        <div class="hero-actions">
+          <!-- Replace the placeholder below with your group's main GitHub repository URL. -->
+          <a class="btn btn-primary" href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-PROJECT-REPOSITORY" target="_blank" rel="noopener">View Project on GitHub ↗</a>
+          <a class="btn btn-muted" href="#vulnerabilities">Explore the six flaws ↓</a>
+        </div>
+        <div class="hero-panel">
+          <div class="stat"><strong>06</strong><span>Security vulnerabilities analysed</span></div>
+          <div class="stat"><strong>04</strong><span>Group members</span></div>
+          <div class="stat"><strong>2026/2027</strong><span>Academic session</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">01 · Project overview</div><h2>Understanding the case study</h2></div>
+        </div>
+        <div class="two-col">
+          <div class="info-panel">
+            <h3>About FinCore Enterprise</h3>
+            <p>FinCore is a digital wallet platform that processes peer-to-peer (P2P) transfers, merchant checkouts and banking ledger reconciliation. The case study describes an architecture using Node.js API gateways and PostgreSQL databases.</p>
+            <h3>Project objective</h3>
+            <p>To investigate the six specified security flaws, explain their root causes and potential impacts, demonstrate the vulnerabilities in a controlled environment, and recommend secure implementation techniques.</p>
+          </div>
+          <div class="info-panel">
+            <h3>Scope of investigation</h3>
+            <p>The project focuses on access control, session security, credential protection, database query safety, API authentication and transaction integrity.</p>
+            <div class="skill-list">
+              <span>Node.js</span><span>PostgreSQL</span><span>API Security</span><span>Access Control</span>
+              <span>CSRF</span><span>Password Security</span><span>SQL Injection</span><span>JWT</span><span>CORS</span>
+              <span>Race Conditions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vulnerabilities">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">02 · Security investigation</div><h2>Six vulnerabilities</h2><p class="section-intro">Each case card should link to the relevant source code, live test (if available), and an unlisted YouTube demonstration video.</p></div>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-top"><span class="number">FLAW 01</span><span class="tag">Access Control</span></div>
+            <h3>Parameter Tampering / IDOR</h3>
+            <p>The transfer endpoint trusts a client-supplied <code>sender_acc</code> value without properly verifying that the authenticated user owns the sending account.</p>
+            <div class="detail">
+              <strong>What to demonstrate</strong><p>Show, using mock accounts, how changing an account identifier can attempt to access another user's account. Explain server-side ownership checks as the mitigation.</p>
+              <strong>Member responsible: Member 1</strong>
+              <div class="links">
+                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-1-idor" target="_blank" rel="noopener">Source code ↗</a>
+                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_1" target="_blank" rel="noopener">Video demo ↗</a>
+                <a href="YOUR_LIVE_TEST_URL_1" target="_blank" rel="noopener">Live test ↗</a>
+              </div>
+              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><span class="number">FLAW 02</span><span class="tag">Session Security</span></div>
+            <h3>Cross-Site Request Forgery (CSRF)</h3>
+            <p>The password-update endpoint relies on persistent session cookies without an effective anti-CSRF token or sufficient request-origin protection.</p>
+            <div class="detail">
+              <strong>What to demonstrate</strong><p>In a controlled local setup, explain how a browser with an authenticated session could be induced to submit an unintended request. Show anti-CSRF tokens and suitable cookie controls as mitigations.</p>
+              <strong>Member responsible: Member 1</strong>
+              <div class="links">
+                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-2-csrf" target="_blank" rel="noopener">Source code ↗</a>
+                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_2" target="_blank" rel="noopener">Video demo ↗</a>
+                <a href="YOUR_LIVE_TEST_URL_2" target="_blank" rel="noopener">Live test ↗</a>
+              </div>
+              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><span class="number">FLAW 03</span><span class="tag">Cryptography</span></div>
+            <h3>Insecure Password Storage &amp; PRNG</h3>
+            <p>Passwords are stored as unsalted MD5 hashes, while transaction PINs are generated using Java's statistical <code>Random</code> generator.</p>
+            <div class="detail">
+              <strong>What to demonstrate</strong><p>Use sample credentials to explain why unsalted MD5 is unsuitable for password storage and why predictable random generation is unsafe for security-sensitive PINs. Recommend a password-hashing function such as Argon2id or bcrypt and a cryptographically secure random generator.</p>
+              <strong>Member responsible: Member 2</strong>
+              <div class="links">
+                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-3-password-prng" target="_blank" rel="noopener">Source code ↗</a>
+                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_3" target="_blank" rel="noopener">Video demo ↗</a>
+                <a href="YOUR_LIVE_TEST_URL_3" target="_blank" rel="noopener">Live test ↗</a>
+              </div>
+              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><span class="number">FLAW 04</span><span class="tag">Database Security</span></div>
+            <h3>Dynamic SQL Injection</h3>
+            <p>The ledger search endpoint dynamically concatenates user-controlled search input into SQL queries rather than using parameterised statements.</p>
+            <div class="detail">
+              <strong>What to demonstrate</strong><p>Use a local test database with dummy records to show how unsafe query construction can alter query behaviour. Then demonstrate prepared statements as the mitigation.</p>
+              <strong>Member responsible: Member 3</strong>
+              <div class="links">
+                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-4-sqli" target="_blank" rel="noopener">Source code ↗</a>
+                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_4" target="_blank" rel="noopener">Video demo ↗</a>
+                <a href="YOUR_LIVE_TEST_URL_4" target="_blank" rel="noopener">Live test ↗</a>
+              </div>
+              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><span class="number">FLAW 05</span><span class="tag">API Security</span></div>
+            <h3>Broken JWT &amp; Permissive CORS</h3>
+            <p>The API gateway accepts JWTs signed with the <code>none</code> algorithm and reflects permissive Access-Control-Allow-Origin values.</p>
+            <div class="detail">
+              <strong>What to demonstrate</strong><p>In a local test environment, show why accepting unsigned tokens is unsafe and how overly permissive origin handling can expose browser-based API interactions. Recommend strict JWT algorithm/signature validation and an explicit CORS allowlist.</p>
+              <strong>Member responsible: Member 4</strong>
+              <div class="links">
+                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-5-jwt-cors" target="_blank" rel="noopener">Source code ↗</a>
+                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_5" target="_blank" rel="noopener">Video demo ↗</a>
+                <a href="YOUR_LIVE_TEST_URL_5" target="_blank" rel="noopener">Live test ↗</a>
+              </div>
+              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top"><span class="number">FLAW 06</span><span class="tag">Transaction Integrity</span></div>
+            <h3>Race Condition</h3>
+            <p>The account balance is checked in a way that may allow concurrent transfer requests to pass before the balance is safely updated.</p>
+            <div class="detail">
+              <strong>What to demonstrate</strong><p>Use a local mock ledger to demonstrate concurrent requests and explain the risk of inconsistent balance updates or double-spending. Recommend atomic database transactions, suitable locking and integrity constraints.</p>
+              <strong>Member responsible: Member 2</strong>
+              <div class="links">
+                <a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPOSITORY/tree/main/flaw-6-race-condition" target="_blank" rel="noopener">Source code ↗</a>
+                <a href="https://www.youtube.com/watch?v=REPLACE_VIDEO_ID_6" target="_blank" rel="noopener">Video demo ↗</a>
+                <a href="YOUR_LIVE_TEST_URL_6" target="_blank" rel="noopener">Live test ↗</a>
+              </div>
+              <p class="placeholder">TODO: Replace links and add a 2–3 sentence reflection.</p>
+            </div>
+          </article>
+        </div>
+        <div class="notice"><strong>Before publishing:</strong> Replace every placeholder URL. Do not publish links containing YOUR-GITHUB-USERNAME, REPLACE_VIDEO_ID, or YOUR_LIVE_TEST_URL. If a live test is not hosted, remove that link or label it “Local demonstration only”. Keep demonstrations within your authorised test environment.</div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">03 · Group details</div><h2>Meet the team</h2><p class="section-intro">Replace the sample labels with your actual names and matric numbers.</p></div></div>
+        <div class="members">
+          <article class="member"><div class="role">Member 1 · 25%</div><h3>[Member 1 Name]</h3><p>[Matric Number] · Access Control &amp; CSRF Security Analyst</p><p>Responsible for Flaws 1 and 2.</p></article>
+          <article class="member"><div class="role">Member 2 · 25%</div><h3>[Member 2 Name]</h3><p>[Matric Number] · Credential Security &amp; Transaction Integrity Analyst</p><p>Responsible for Flaws 3 and 6.</p></article>
+          <article class="member"><div class="role">Member 3 · 25%</div><h3>[Member 3 Name]</h3><p>[Matric Number] · Database Security Analyst</p><p>Responsible for Flaw 4 and Introduction &amp; Analysis.</p></article>
+          <article class="member"><div class="role">Member 4 · 25%</div><h3>[Member 4 Name]</h3><p>[Matric Number] · API Security &amp; Project Documentation Analyst</p><p>Responsible for Flaw 5 and final report/e-Portfolio coordination.</p></article>
+        </div>
+        <p class="reflection">Programme: [Insert programme] · Instructor: Ts Dr Nur Hanis Sabrina · Group: [Insert group number/name]</p>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">04 · Learning journey</div><h2>Project reflection</h2></div></div>
+        <div class="info-panel">
+          <p class="reflection">[Write a 3–4 sentence group reflection here. Explain what your group learned about identifying security weaknesses, testing vulnerabilities in a controlled environment, applying secure coding practices, and collaborating to improve application security.]</p>
+          <p class="reflection"><strong>Individual reflections:</strong> Add a short 2–3 sentence reflection for each of the six vulnerability cards above, describing what was learned from that investigation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">05 · Resources</div><h2>Technical resources &amp; acknowledgements</h2><p class="section-intro">List only the tools, libraries, APIs and references actually used by your group.</p></div></div>
+        <div class="resource-list">
+          <div class="resource"><strong>Source code repository</strong><span><a href="https://github.com/YOUR-GITHUB-USERNAME/YOUR-PROJECT-REPOSITORY" target="_blank" rel="noopener">Add your group's GitHub repository URL</a></span></div>
+          <div class="resource"><strong>Technology stack</strong><span>Node.js · PostgreSQL · [Add actual frameworks and libraries]</span></div>
+          <div class="resource"><strong>Security references</strong><span>[Add OWASP, official documentation and other sources consulted]</span></div>
+          <div class="resource"><strong>AI usage acknowledgement</strong><span>[State whether and how ChatGPT, Copilot, Gemini or other AI tools assisted your work. Verify and test all generated material yourselves.]</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026/2027 · TTTN3133 Secure Programming · FinCore Enterprise</span>
+      <span>Universiti Kebangsaan Malaysia · Faculty of Information Science and Technology</span>
+    </div>
+  </footer>
+</body>
+</html>
