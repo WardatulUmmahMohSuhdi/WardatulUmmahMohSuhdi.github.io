@@ -1,0 +1,16 @@
+# Compiled Java class files
+*.class
+
+# IDE-specific folders
+.vscode/
+.idea/
+*.iml
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# H2 database files (if generated on disk instead of in-memory)
+*.db
+*.trace.db
+*.lock.db
