@@ -1,0 +1,30 @@
+{
+  "name": "fincore-enterprise-secure-programming",
+  "version": "1.0.0",
+  "description": "Secure Programming Group Project – FinCore Enterprise P2P Payment Gateway &amp; Banking API.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Syafrossa/FinCore-Enterprise-Secure-Programming.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Syafrossa/FinCore-Enterprise-Secure-Programming/issues"
+  },
+  "homepage": "https://github.com/Syafrossa/FinCore-Enterprise-Secure-Programming#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "pg": "^8.23.1"
+  }
+}
