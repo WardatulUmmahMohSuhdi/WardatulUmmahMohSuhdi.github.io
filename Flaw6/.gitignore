@@ -1,0 +1,14 @@
+# Secrets & environment variables (prevent leaking DB credentials)
+.env
+
+# Node.js dependencies
+node_modules/
+
+# Compiled Java bytecode
+*.class
+flaw3-java/vulnerable/fincore/
+flaw3-java/secure/fincore/
+
+# OS files
+.DS_Store
+Thumbs.db
