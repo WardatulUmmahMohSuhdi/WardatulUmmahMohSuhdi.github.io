@@ -1,11 +1,2 @@
-
-# Backend
-
-This folder contains the main FinCore backend application.
-
-Technologies:
-- Node.js
-- Express.js
-- PostgreSQL
-
-The backend handles authentication, account management and API requests.
+# FinCore-Enterprise-Secure-Programming
+Secure Programming Group Project – FinCore Enterprise P2P Payment Gateway &amp; Banking API.
